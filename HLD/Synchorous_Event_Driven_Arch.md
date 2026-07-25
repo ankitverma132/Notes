@@ -750,10 +750,10 @@ Only Queue A's copy is removed.
 Queues B and C still keep their copies until their respective consumers acknowledge them.
 
 ### Queue vs Pub/Sub Deletion
-Queue	                                    Pub/Sub
-One copy of the message	                    Each subscriber has its own delivery state (or queue/offset)
+Queue	                                       Pub/Sub
+One copy of the message	                     Each subscriber has its own delivery state (or queue/offset)
 One ACK deletes the message	                Each subscriber ACKs independently
-One consumer processes it	                Multiple consumers process it
+One consumer processes it	                  Multiple consumers process it
 Message removed after successful processing	Removed/marked processed independently for each subscriber (implementation depends                                      on the broker)
 
 "When is a message deleted in Pub/Sub?"
