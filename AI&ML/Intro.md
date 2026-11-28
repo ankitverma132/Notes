@@ -228,3 +228,15 @@ One important point: Not all AI uses ML, and not all ML uses DL.
 AI vs ML vs DL
 
 So now you know — AI is the big picture, ML is the brain that learns from data, and Deep Learning is the super-powered brain built to handle really tough problems!
+
+
+
+
+
+
+**Types of Machine Learning:**
+
+Supervised Learning
+Unsupervised Learning
+Reinforcement Learning
+
