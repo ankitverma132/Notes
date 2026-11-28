@@ -546,8 +546,8 @@ Everyone needs the event.
 
 Which technologies support what?
 Technology	            Queue	                Pub/Sub
-RabbitMQ	            ✅	                    ✅
-Kafka	                ❌ (Traditional Queue)	✅ Excellent
+RabbitMQ	               ✅	                    ✅
+Kafka	                  ❌ (Traditional Queue)	✅ Excellent
 Amazon SQS	            ✅	                    ❌
 Amazon SNS	            ❌	                    ✅
 Azure Service Bus Queue	✅	                    ❌
