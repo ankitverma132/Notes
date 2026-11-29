@@ -129,11 +129,11 @@ You didn't explicitly write all the rules.
 
 3. Side-by-side comparison
 
-Aspect	Traditional	ML
-Logic	Written by developer	Learned from data
-Input	Data + rules	Training data
-Output	Result	Trained model
-Improvement	Change code/rules	Train with better data/model
+Aspect	         Traditional	            ML
+Logic	            Written by developer	   Learned from data
+Input	            Data + rules	         Training data
+Output	         Result	               Trained model
+Improvement	      Change code/rules	      Train with better data/model
 Best suited for	Clearly defined logic	Complex patterns
 
 
@@ -240,3 +240,124 @@ Supervised Learning
 Unsupervised Learning
 Reinforcement Learning
 
+**1.Supervised Learning:**
+Definition: The model learns using labelled data, where both input and expected output are provided.
+
+Example: House price prediction.
+Input (Features)	Output (Label)
+800 sq ft	      ₹40 lakh
+1,000 sq ft	      ₹50 lakh
+1,200 sq ft	      ₹65 lakh
+
+The model learns the relationship between house features and prices.
+
+There are two major types:
+- Regression: Predicts continuous numerical values (house price, temperature).
+- Classification: Predicts categories (spam/not spam, fraud/not fraud).
+
+![alt text](image-3.png)
+
+Here we trains the model with input and output variable both.
+- 99% Machine application workes on supervised learning.
+
+
+How we train model in Supervised learing:
+Training of model is done using various methods and these are known as algorithms.
+![alt text](image-4.png)
+
+**2.Unsupervised Learning:**
+
+Definition: The model learns from data without predefined labels and discovers hidden patterns or groups.
+Here also we will get the data but we are not going to predict anything we will just find patters, Group similar items, Reduce complexity, spot outliers.   
+
+Example: Customer segmentation.
+
+Suppose an e-commerce company has 10,000 customers but doesn't know their categories.
+
+ML can group them based on:
+- Purchasing behaviour
+- Spending habits
+- Product preferences
+
+These groups might be:
+- Frequent buyers
+- High-value customers
+- Discount seekers
+
+Common techniques:
+- Clustering
+- Dimensionality reduction
+- Association rule learning
+
+Real-world example: Customer segmentation
+Imagine you are building an e-commerce application like Amazon.
+
+You have 10,000 customers and want to understand their purchasing behaviour.
+
+You collect the following information:
+Customer	Monthly spending	Purchases/month
+A	₹50,000	20
+B	₹45,000	18
+C	₹2,000	2
+D	₹3,000	3
+E	₹20,000	10
+F	₹22,000	11
+
+Now, notice something important.
+
+We haven't assigned any customer category.
+
+We haven't told the algorithm:
+- A and B are premium customers.
+- C and D are low-spending customers.
+- E and F are regular customers.
+We simply provide the data.
+
+The algorithm identifies similarities between customers based on their spending and purchasing behaviour.
+
+It may automatically discover three groups:
+Group 1: High-value customers
+Group 2: Low-value customers
+Group 3: Regular customers
+
+
+***What is Clustering?***
+Clustering is one of the most common techniques in Unsupervised Learning.
+
+Its objective is:
+- Group similar data points together.
+- Keep dissimilar data points in different groups.
+
+![alt text](image-5.png)
+
+
+For example:
+- Customers with similar spending habits belong to one cluster.
+- Customers with different spending habits belong to another cluster.
+One popular clustering algorithm is K-Means.
+
+
+- Unsupervised learnings are used with supervised learning to make models.
+
+**3.Reinforcement Learning**
+Definition: A model learns by interacting with an environment and receiving rewards or penalties for its actions.
+Reinforcement Learning is a type of Machine Learning in which an agent learns to make decisions by interacting with an environment and receiving rewards or penalties for its actions.
+
+Example: Teaching a robot to navigate a room.
+1. Robot takes an action.
+2. If it moves towards its destination, it gets a reward.
+3. If it hits an obstacle, it receives a penalty.
+4. It learns which actions produce better results.
+
+Important terminology:
+- Agent: Learner (robot).
+- Environment: Surroundings.
+- Action: What the agent does.
+- Reward: Feedback received.
+
+Reinforcement Learning is like training a dog. You don’t teach it everything directly — instead, you reward good behavior and ignore or punish bad actions.
+Over time, the dog learns what actions give it treats. That’s the core idea of RL — learning by trial and error.
+
+
+![alt text](image-6.png)
+![alt text](image-7.png)
