@@ -57,6 +57,7 @@ That's where EDA comes in.
 What do we perform during EDA?
 
 A. Understand the dataset(Viewing the data)
+
 First, understand the structure of your data.
 - head(), tail(), shape, info()
 - What columns do I have? What type of data?
@@ -98,6 +99,7 @@ Possible solutions:
 
 
 B. Summary Statistics.
+
 Summary statistics give you a numerical overview of your dataset.
 
 - mean, median, mode, std, min, max, quartiles
@@ -142,3 +144,198 @@ Remember the distinction:
 - describe() → What does my data look like statistically?
 - info() → What is the structure of my data?
 - isnull() → What data is missing?
+
+
+C. Value count
+
+Value Counts step is used to find how frequently each unique value appears in a particular column of a dataset.
+Great for categorical columns.
+
+It helps us understand the distribution of categorical data.
+
+1. Example
+Suppose we have a dataset of employees:
+Employee	Department
+A	        IT
+B	        HR
+C	        IT
+D	        Finance
+E	        IT
+F	        HR
+
+If we perform value counts on the Department column:
+df['Department'].value_counts()
+
+Output:
+IT         3
+HR         2
+Finance    1
+
+Why do we use Value Counts?
+- Identify the most frequent category.
+- Understand category distribution.
+- Detect imbalanced data.
+- Identify unexpected or invalid values.
+- Find rare categories.
+
+D. Missing value analysis:
+Missing Value Analysis is the process of identifying and analyzing missing or null values in a dataset.
+
+In simple words, we check whether any data is missing and decide how to handle it before training our Machine Learning model.
+
+Suppose we have an employee dataset:
+Name	Age	Salary	Department
+Rahul	25	40000	IT
+Amit		50000	HR
+Priya	28		IT
+John	30	60000	
+Sara	26	45000	HR
+
+Here:
+- Age is missing for Amit.
+- Salary is missing for Priya.
+- Department is missing for John.
+
+E. Visualizarion
+
+Visualizations   Histograms → distribution of values  
+Boxplots → outliers and spread  
+Bar plots → comparisons of categories
+Correlation heatmaps → linear relationships between numerical features  
+Scatter plots → bivariate relationships 
+
+Note: for this prerequisits are numpy and pandas.
+
+F. Target value
+Target Variable Exploration is the process of analyzing the target variable (dependent variable) that we want our Machine Learning model to predict.
+How does your output(like 'charges' in your dataset) relate to other variables?
+
+In simple words, we try to understand what we are predicting before training the ML model.
+1. What is a Target Variable?
+Suppose we have an employee dataset:
+Age	Experience	Salary
+25	2	30000
+28	4	45000
+32	7	65000
+35	10	85000
+
+If our objective is to predict employee salary:
+- Age = Feature (Input)
+- Experience = Feature (Input)
+- Salary = Target Variable (Output)
+
+![alt text](image-8.png)
+
+Why do we explore the Target Variable?
+We analyze the target variable to:
+1. Understand its distribution.
+2. Identify class imbalance.
+3. Detect outliers.
+4. Identify skewness.
+5. Decide which ML algorithm or evaluation metrics may be appropriate.
+
+EDA Importance:
+You can’t clean or preprocess what you don’t understand.
+It helps you identify mistakes, biases, or limitations in the data. 
+It guides the direction of your data cleaning and feature engineering.
+It gives your audience or stakeholders a “story” or overview of what the data is telling you.
+
+
+
+**After EDA we do data cleaning:**
+Data Cleaning is the process of identifying and fixing incorrect, incomplete, duplicate, inconsistent or irrelevant data in a dataset before using it for Machine Learning.
+
+In simple words, raw data is often messy. Data cleaning makes it reliable and suitable for analysis and model training.
+
+Why do we need Data Cleaning?
+Suppose we have an employee dataset:
+Name	Age	Salary	City
+Rahul	25	40000	Delhi
+Amit		50000	Delhi
+Priya	28		Mumbai
+John	30	60000	delhi
+Rahul	25	40000	Delhi
+
+Problems:
+- Missing values in Age and Salary.
+- Duplicate employee record.
+- Inconsistent city names (Delhi and delhi).
+Data cleaning helps us fix these problems.
+
+
+Strategies to handle:
+Drop missing rows/columns (only if very few)   
+Impute with:
+    Mean/Median → for numerical data   
+    Mode → for categorical data   
+    Advanced: Linear regression, KNN, or interpolation (for future learning)
+
+Ex : age with mean, salary with median & Gender with mode.
+
+Major steps in Data Cleaning
+
+A. Handle Missing Values
+Identify missing values and decide how to handle them.
+# Count missing valuesdf.isnull().sum()# Remove rows with missing valuesdf.dropna()# Fill missing values with mediandf['Age'] = df['Age'].fillna(df['Age'].median())
+
+
+B. Remove Duplicate Records
+Sometimes the same record appears multiple times.
+# Find duplicate rowsdf.duplicated().sum()# Remove duplicate rowsdf = df.drop_duplicates()
+
+
+C. Handle Inconsistent Data
+Example: City names may have different formats.
+df['City'] = df['City'].str.strip().str.title()
+
+Output:
+Before	After
+delhi	Delhi
+DELHI	Delhi
+Delhi	Delhi
+mumbai	Mumbai
+
+
+D. Handle Incorrect Data Types
+Sometimes numerical values are stored as strings.
+# Convert Age to integer/numericdf['Age'] = pd.to_numeric(df['Age'], errors='coerce')
+
+Here, invalid values become NaN and can be handled separately.
+
+E. Handle Outliers
+Outliers are unusually high or low values compared to the rest of the dataset.
+
+Example:
+Employee	Salary
+A	40000
+B	45000
+C	50000
+D	48000
+E	900000
+
+900000 might be an outlier.
+
+One way to identify outliers is using the IQR method.
+Q1 = df['Salary'].quantile(0.25)Q3 = df['Salary'].quantile(0.75)IQR = Q3 - Q1lower = Q1 - 1.5 * IQRupper = Q3 + 1.5 * IQRoutliers = df[    (df['Salary'] < lower) |    (df['Salary'] > upper)]
+
+Use boxplots, IQR, or Z-score
+
+Handle by:
+Removing (if clearly wrong)
+Capping (e.g., to 95th percentile)
+
+Don't automatically delete outliers. First determine whether they are genuine observations or data errors.
+
+F. Handle Invalid Values
+Example:
+Name	Age
+Rahul	25
+Amit	-5
+Priya	28
+John	200
+
+Age -5 and 200 are suspicious.
+df.loc[    (df['Age'] < 0) | (df['Age'] > 100),    'Age'] = None
+
+
+The correct range depends on the dataset and business rules.
