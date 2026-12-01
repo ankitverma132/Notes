@@ -54,7 +54,7 @@ Area (sq ft)	Bedrooms	Age	Price (₹ lakh)
 Before training your model, you need to understand this data.
 That's where EDA comes in.
 
-What do we perform during EDA?
+**What do we perform during EDA?**
 
 A. Understand the dataset(Viewing the data)
 
@@ -147,7 +147,6 @@ Remember the distinction:
 
 
 C. Value count
-
 Value Counts step is used to find how frequently each unique value appears in a particular column of a dataset.
 Great for categorical columns.
 
@@ -243,6 +242,7 @@ It gives your audience or stakeholders a “story” or overview of what the dat
 
 
 **After EDA we do data cleaning:**
+
 Data Cleaning is the process of identifying and fixing incorrect, incomplete, duplicate, inconsistent or irrelevant data in a dataset before using it for Machine Learning.
 
 In simple words, raw data is often messy. Data cleaning makes it reliable and suitable for analysis and model training.
@@ -327,6 +327,7 @@ Capping (e.g., to 95th percentile)
 Don't automatically delete outliers. First determine whether they are genuine observations or data errors.
 
 F. Handle Invalid Values
+Fixing logic or domain error.
 Example:
 Name	Age
 Rahul	25
@@ -337,5 +338,104 @@ John	200
 Age -5 and 200 are suspicious.
 df.loc[    (df['Age'] < 0) | (df['Age'] > 100),    'Age'] = None
 
-
 The correct range depends on the dataset and business rules.
+
+These things can be replaced with mean, median or mode.
+
+
+Note: EDA tells you what's wrong. Data cleaning fixes it. Cleaning is not glamorous, but its 80% of the work in real-world projects.
+
+
+
+**Data Preprocessing:**
+To prepare clean data so it can be analyzed or used in a machine learning model."
+If Data Cleaning is about fixing mistakes,
+Data Preprocessing is about transforming valid data into a usable format.
+
+Encoding Categorical Variables
+Convert text labels (like "male", "yes", "southeast") into numbers.
+
+Two common methods:
+Label Encoding (Ordinal):
+Good for ordered categories like "Low", "Medium", "High"
+
+One-Hot Encoding (Nominal):
+For non-ordered categories like region
+
+![alt text](image-9.png)
+
+Label Encoding
+Label Encoding converts each unique category into a numerical value (integer).
+
+Example:
+
+Original data:
+City
+Delhi
+Mumbai
+Bangalore
+Delhi
+Mumbai
+
+After Label Encoding:
+City	Encoded Value
+Delhi	0
+Mumbai	1
+Bangalore	2
+Delhi	0
+Mumbai	1
+
+Each unique category gets a unique number.
+Python implementation
+from sklearn.preprocessing 
+import LabelEncoderle = LabelEncoder()df['City_encoded'] = le.fit_transform(df['City'])print(df)
+
+
+When should we use Label Encoding?
+- When encoding target labels in classification.
+- When categories have a natural order, though ordinal encoding is generally more appropriate for ordered input features.
+- When working with algorithms that can handle categorical values or category codes appropriately.
+Important: For nominal input features such as City, assigning 0, 1, 2 can create an artificial sense of order. Some ML algorithms may interpret this as a numerical relationship.
+
+One-Hot Encoding (Nominal Data)
+First, understand what nominal data means.
+
+Nominal data is categorical data where categories do not have any natural order or ranking.
+
+Examples:
+- City: Delhi, Mumbai, Bangalore
+- Gender: Male, Female
+- Color: Red, Blue, Green
+- Department: IT, HR, Finance
+For nominal data, One-Hot Encoding is generally preferred.
+
+It creates a separate binary (0 or 1) column for every category.
+Example
+Original dataset:
+City
+Delhi
+Mumbai
+Bangalore
+Delhi
+Mumbai
+
+After One-Hot Encoding:
+Delhi	Mumbai	Bangalore
+1	0	0
+0	1	0
+0	0	1
+1	0	0
+0	1	0
+
+Here:
+- Delhi = 1 means the city is Delhi.
+- Mumbai = 1 means the city is Mumbai.
+- Bangalore = 1 means the city is Bangalore.
+There is no numerical ranking between the cities.
+Python implementation using Pandas
+import pandas as pddf = pd.get_dummies(    df,    columns=['City'],    dtype=int)print(df)
+
+
+
+Python implementation using Scikit-learn
+from sklearn.preprocessing import OneHotEncoderencoder = OneHotEncoder(    handle_unknown='ignore',    sparse_output=False)encoded = encoder.fit_transform(df[['City']])print(encoded)
