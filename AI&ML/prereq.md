@@ -7,3 +7,5 @@ Week	Topics	Time
 6	Data Cleaning and EDA	1 week
 7	Data Visualization and Feature Engineering	1 week
 8	Revision + practical dataset analysis	1 week
+
+![alt text](image-11.png)

@@ -252,7 +252,7 @@ Suppose we have an employee dataset:
 Name	Age	Salary	City
 Rahul	25	40000	Delhi
 Amit		50000	Delhi
-Priya	28		Mumbai
+Priya	28		    Mumbai
 John	30	60000	delhi
 Rahul	25	40000	Delhi
 
@@ -347,12 +347,12 @@ Note: EDA tells you what's wrong. Data cleaning fixes it. Cleaning is not glamor
 
 
 
-**Data Preprocessing:**
+# Data Preprocessing:
 To prepare clean data so it can be analyzed or used in a machine learning model."
 If Data Cleaning is about fixing mistakes,
 Data Preprocessing is about transforming valid data into a usable format.
 
-Encoding Categorical Variables
+1. Encoding Categorical Variables
 Convert text labels (like "male", "yes", "southeast") into numbers.
 
 Two common methods:
@@ -439,3 +439,91 @@ import pandas as pddf = pd.get_dummies(    df,    columns=['City'],    dtype=int
 
 Python implementation using Scikit-learn
 from sklearn.preprocessing import OneHotEncoderencoder = OneHotEncoder(    handle_unknown='ignore',    sparse_output=False)encoded = encoder.fit_transform(df[['City']])print(encoded)
+
+
+2. Feature transforming
+Feature Transformation (Log, Square root, etc.)
+Used to handle skewed data, like right-skewed or left skewed data.
+
+Feature Transformation is the process of changing the format, scale or distribution of existing features (columns) to make them more suitable for Machine Learning algorithms.
+
+In simple words, we transform raw data into a format that helps ML algorithms learn patterns more effectively.
+
+Why do we need Feature Transformation?
+Suppose we have an employee dataset:
+Age	Salary
+25	30,000
+28	50,000
+32	80,000
+35	1,00,000
+
+Here:
+- Age values range from 25 to 35.
+- Salary values range from 30,000 to 1,00,000.
+Salary has a much larger numerical scale than Age.
+
+Some ML algorithms are sensitive to differences in feature scales. Salary could dominate distance calculations or optimization if we don't scale the features appropriately.
+
+Feature transformation helps with:
+- Bringing features to comparable scales.
+- Handling skewed distributions.
+- Improving numerical stability.
+- Making certain algorithms learn more effectively.
+
+Suppose we compare two employees:
+- Employee A: Age 25, Experience 2
+- Employee B: Age 28, Experience 4
+Distance:
+\[
+d=\sqrt{(28-25)^2+(4-2)^2}
+\]
+
+\[
+d=\sqrt{9+4}=\sqrt{13}
+\]
+
+Now imagine salary was also an input feature, with values ranging from 30,000 to 1,00,000.
+
+The salary difference could be 20,000, while the age difference is only 3.
+
+When squared and added in the distance calculation, salary could dominate the result.
+
+This is the problem: the algorithm may give too much influence to features simply because their numerical values are larger.
+
+3. Feature scaling
+Feature Scaling (Normalization or Standardization)
+Bring numerical values to the same scale — especially useful for distance-based algorithms.
+
+Feature Scaling is a technique in Machine Learning used to bring numerical input features to a similar scale.
+
+It prevents features with larger numerical ranges from disproportionately influencing algorithms that are sensitive to feature magnitude.
+
+Let's understand it step by step.
+1. Why do we need Feature Scaling?
+Suppose we have an employee dataset:
+Employee	Age	Salary
+A	25	30,000
+B	28	50,000
+C	32	80,000
+D	35	1,00,000
+
+Notice:
+- Age ranges from 25 to 35.
+- Salary ranges from 30,000 to 1,00,000.
+Salary has a much larger numerical range.
+
+Suppose we use KNN (K-Nearest Neighbors). It calculates the distance between data points.
+
+Because salary differences are numerically much larger, they can dominate the distance calculation.
+
+Feature Scaling solves this problem by bringing both features to comparable scales.
+![alt text](image-10.png)
+
+
+## Standardization is one of the two most commonly used techniques in feature scaling (the other is Min-Max Scaling).
+
+Let's understand it with an example.
+1. What is Standardization?
+Standardization transforms numerical features so that:
+- Mean (average) becomes 0.
+- Standard deviation becomes 1.
