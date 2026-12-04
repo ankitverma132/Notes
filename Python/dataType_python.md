@@ -87,3 +87,91 @@ Output:
 ANKIT VERMA
 ankit verma
 11
+
+C. Boolean (bool)
+Stores only two values:
+- True
+- False
+is_logged_in = Trueis_admin = Falseprint(type(is_logged_in))
+
+
+
+Output:
+<class 'bool'>
+
+
+Commonly used in conditional statements.
+age = 25
+print(age > 18)
+
+
+
+Output:
+True
+
+
+D. Sequence Types
+These are particularly important in Python.
+
+There are three major sequence types:
+
+1. List (list)
+- Stores multiple values.
+- Ordered.
+- Mutable (can be changed).
+- Allows duplicate values.
+fruits = ["Apple", "Banana", "Mango"]fruits.append("Orange")print(fruits)
+
+Output:
+['Apple', 'Banana', 'Mango', 'Orange']
+
+Loop on list-
+for variable in list:
+    # code to execute
+
+fruits = ["Apple", "Banana", "Mango", "Orange"]
+
+for fruit in fruits:
+    print(fruit)
+Apple
+Banana
+Mango
+Orange
+
+2. Tuple (tuple)
+- Stores multiple values.
+- Ordered.
+- Immutable (cannot be changed).
+- Allows duplicates.
+
+coordinates = (10, 20, 30)
+print(coordinates)
+print(type(coordinates))
+
+The core difference between a list and a tuple in Python is mutability: lists are mutable (their elements can be changed, added, or removed after creation), while tuples are immutable (they cannot be modified once created).
+
+3. Range (range)
+Generates a sequence of numbers, commonly used in loops.
+numbers = range(1, 6)
+print(list(numbers))
+
+Output:
+[1, 2, 3, 4, 5]
+
+
+E. Dictionary (dict)
+Stores data in key-value pairs.
+
+Very useful when working with JSON, APIs and structured data.
+employee = {    "name": "Ankit",    "age": 25,    "salary": 75000}
+print(employee["name"])
+
+
+Output:
+Ankit
+
+Think of it like a Java HashMap.
+
+A Python dictionary is mutable. You can add, update, or remove its key-value pairs after creation without creating a new object in memory.
+
+
