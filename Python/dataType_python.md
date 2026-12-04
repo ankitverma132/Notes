@@ -94,21 +94,15 @@ Stores only two values:
 - False
 is_logged_in = Trueis_admin = Falseprint(type(is_logged_in))
 
-
-
 Output:
 <class 'bool'>
-
 
 Commonly used in conditional statements.
 age = 25
 print(age > 18)
 
-
-
 Output:
 True
-
 
 D. Sequence Types
 These are particularly important in Python.
@@ -166,7 +160,6 @@ Very useful when working with JSON, APIs and structured data.
 employee = {    "name": "Ankit",    "age": 25,    "salary": 75000}
 print(employee["name"])
 
-
 Output:
 Ankit
 
@@ -174,4 +167,24 @@ Think of it like a Java HashMap.
 
 A Python dictionary is mutable. You can add, update, or remove its key-value pairs after creation without creating a new object in memory.
 
+F. Set (set)
+Stores unique values and does not maintain a guaranteed insertion order.
+numbers = {1, 2, 3, 3, 4, 4}print(numbers)
 
+
+
+Output:
+{1, 2, 3, 4}
+
+
+Duplicates are automatically removed.
+G. None (NoneType)
+Represents the absence of a value.
+
+Similar to null in Java or JavaScript.
+result = Noneprint(type(result))
+
+
+
+Output:
+<class 'NoneType'>
