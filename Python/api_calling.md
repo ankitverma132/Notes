@@ -203,3 +203,42 @@ print("Total INR:", round(total_inr, 2))
 
 print("\n----- GEMINI RESPONSE -----")
 print(llm_response.text)
+
+
+## Passing API Key:
+
+
+import requests
+
+url = "https://api.frankfurter.app/latest"
+
+params = {
+    "from": "USD",
+    "to": "INR"
+}
+
+response = requests.get(url, params=params)
+
+print(response.json())
+
+What if an API requires a key?
+For another API that requires authentication, you might pass it through query parameters:
+
+params = {
+    "from": "USD",
+    "to": "INR",
+    "apikey": "YOUR_API_KEY"
+}
+
+response = requests.get(url, params=params)
+
+Or through headers:
+
+headers = {
+    "Authorization": "Bearer YOUR_API_KEY"
+}
+
+response = requests.get(url, headers=headers)
+
+Remember: Different APIs specify different authentication methods. Frankfurter needs neither.
+
