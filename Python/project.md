@@ -379,3 +379,22 @@ sentiment_service.py	Service layer
 database.py	Repository / DAO layer
 SQLite	Database
 st.session_state	Roughly similar to client-side state management
+
+## Adding review history functionality
+Our backend already has the GET /reviews endpoint and SQLite retrieval logic.
+
+
+response = requests.get(
+    f"{API_URL}/reviews",
+    timeout=30
+)
+
+Previously, you used requests.post() to send reviews to the backend.
+
+Now you're using requests.get() to retrieve existing reviews.
+
+Operation	                HTTP method	Endpoint
+Analyze and save reviews	POST	      /analyze
+Retrieve saved reviews	  GET	        /reviews
+
+One architectural point: The frontend doesn't directly query SQLite. It requests the data from FastAPI, and FastAPI retrieves it from SQLite.
