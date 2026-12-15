@@ -182,3 +182,200 @@ Currently we're running everything locally. If this becomes a production applica
 
 ![alt text](image-18.png)
 
+
+
+## Front End Changes:
+![alt text](image-19.png)
+
+### The important frontend concepts
+Code/concept	    What it does
+import            streamlit as st	Imports Streamlit
+st.title()	      Displays page heading
+st.text_area()	  Provides review input
+st.button()	      Creates Analyze button
+requests.post()	  Calls FastAPI
+response.json()	  Converts API response into Python dictionary
+st.success()	    Displays success message
+st.error()	      Displays error message
+st.metric()	      Displays dashboard metrics
+
+
+### How the API call works
+For example:
+response = requests.post(
+    "http://127.0.0.1:8000/analyze",
+    json={"reviews": reviews}
+)
+This sends the reviews to your FastAPI backend.
+
+Then:
+data = response.json()
+
+## Overall architecture
+![alt text](image-20.png)
+
+### How the frontend actually runs
+You have two independent Python applications:
+Application	Framework	Port
+Backend	FastAPI + Uvicorn	8000
+
+Frontend	Streamlit	8501
+They run in separate terminal sessions.
+
+Terminal 1 — Backend
+uv run uvicorn backend.main:app --reload
+
+
+Open: http://127.0.0.1:8000/docs
+
+Terminal 2 — Frontend
+uv run streamlit run frontend/app.py
+
+
+Open: http://localhost:8501
+
+Important: Streamlit is not running inside FastAPI. They are two separate processes running on your local machine.
+- Uvicorn hosts your backend HTTP server.
+- Streamlit starts its own server and renders the UI in your browser.
+- Both processes can communicate because they are running on the same machine.
+
+### How Streamlit executes your frontend code
+This is an important concept.
+
+Unlike React, where the browser executes JavaScript, in Streamlit your Python code executes on the server.
+
+The browser displays the UI, while Streamlit's server executes the Python script.
+
+Your execution flow:
+1. You start streamlit run frontend/app.py.
+2. Streamlit executes app.py from top to bottom.
+3. It renders the title, text area and button.
+4. You enter reviews and click Analyze.
+5. Streamlit reruns the Python script.
+6. The button condition becomes true.
+7. Your Python code calls FastAPI.
+8. The result is displayed in the browser.
+One important detail: Streamlit reruns the script on user interactions. That's why st.session_state matters: it preserves selected data across reruns within the user's session.
+
+
+### How frontend calls backend
+This is the most important part of your integration.
+
+Your frontend has:
+API_URL = "http://127.0.0.1:8000"
+
+
+This is the base URL of your FastAPI application.
+
+Your backend exposes:
+@app.post("/analyze")
+def analyze_reviews(request: ReviewRequest):
+
+
+So the complete API URL is:
+http://127.0.0.1:8000/analyze
+
+
+When you click the button, this code executes:
+response = requests.post(
+    f"{API_URL}/analyze",
+    json={"reviews": reviews},
+    timeout=120
+)
+
+Let's break it down:
+Code	Meaning
+requests.post()	Sends an HTTP POST request
+"f""{API_URL}/analyze"""	Backend endpoint URL
+json=...	Sends request body as JSON
+timeout=120	Waits up to 120 seconds for the request
+For example, the frontend sends this JSON:
+{
+  "reviews": [
+    "Food was delicious",
+    "Delivery was very late",
+    "Service was excellent"
+  ]
+}
+
+
+FastAPI receives it and validates it against:
+class ReviewRequest(BaseModel):    reviews: list[str]
+
+
+This is similar to sending a DTO from React to a Spring Boot REST controller.
+
+
+### What happens inside the backend?
+Once FastAPI receives the request:
+1. ReviewRequest validates the incoming JSON.
+2. /analyze endpoint receives the validated request.
+3. It loops through each review.
+4. analyze_review() calls Gemini.
+5. Gemini returns sentiment and score.
+6. save_review() saves the result in SQLite.
+7. FastAPI prepares an AnalysisResponse.
+8. FastAPI converts it into JSON and sends it back.
+
+{
+  "results": [
+    {
+      "id": 1,
+      "text": "Food was delicious",
+      "label": "positive",
+      "score": 5
+    },
+    {
+      "id": 2,
+      "text": "Delivery was very late",
+      "label": "negative",
+      "score": 2
+    }
+  ],
+  "total_reviews": 2
+}
+
+### How frontend receives and displays the response
+Your frontend executes:
+response.raise_for_status()
+data = response.json()
+
+- raise_for_status() checks whether the HTTP response indicates an error (4xx or 5xx).
+- response.json() converts the returned JSON into a Python dictionary.
+Then:
+st.session_state["analysis_results"] = data
+
+
+This stores the result in Streamlit session state so it survives subsequent script reruns.
+
+Later:
+if "analysis_results" in st.session_state:
+    data = st.session_state["analysis_results"]
+    results = data["results"]
+
+Now the frontend has access to the backend response.
+
+It calculates the counts:
+positive = sum(
+    1 for r in results if r["label"].lower() == "positive"
+)
+And renders the metrics:
+col1.metric("Total Reviews", data["total_reviews"])
+col2.metric("Positive", positive)
+col3.metric("Negative", negative)
+col4.metric("Neutral", neutral)
+
+Finally, it loops over the individual results and displays each review with its sentiment and score.
+
+### How this compares with your Java + React experience
+This is a useful way to connect the architecture to what you already know.
+Your current project	Java + React equivalent
+Streamlit	React frontend
+requests.post()	Axios / Fetch
+FastAPI	Spring Boot
+Pydantic ReviewRequest	Request DTO
+"@app.post(""/analyze"")"	"@PostMapping(""/analyze"")"
+sentiment_service.py	Service layer
+database.py	Repository / DAO layer
+SQLite	Database
+st.session_state	Roughly similar to client-side state management
