@@ -39,8 +39,8 @@ Prices have gone up too much for the same small portion.
 
 Expected output:
 Customer review	                Sentiment	Score
-Food delicious, delivery late	Negative	2
-Amazing taste, arrived early	Positive	5
+Food delicious, delivery late	  Negative	2
+Amazing taste, arrived early	  Positive	5
 Prices too high	                Negative	2
 
 Scores above are illustrative.
@@ -48,31 +48,30 @@ Scores above are illustrative.
 ## Technology stack — what we installed
 These are the dependencies we added using uv add.
 Technology	        Purpose	                        Category
-Python	            Core application language	    Language
+Python	            Core application language	      Language
 uv	                Package and project management	Tool
-FastAPI	            Backend REST APIs	            Framework
-Uvicorn	            Runs FastAPI application	    ASGI server
-Google GenAI SDK	Communicates with Gemini	    SDK
+FastAPI	            Backend REST APIs	              Framework
+Uvicorn	            Runs FastAPI application	      ASGI server
+Google GenAI SDK	Communicates with Gemini	        SDK
 Gemini	            Sentiment analysis	            LLM
 Pydantic	        Request/response validation and schemas	Library
 SQLite	            Persistent data storage	        Database
-python-dotenv	    Loads API keys from .env	    Library
+python-dotenv	    Loads API keys from .env	        Library
 Requests	        HTTP communication from frontend	Library
-Streamlit	        Frontend user interface	        Framework
+Streamlit	        Frontend user interface	          Framework
 
 Important: SQLite is built into Python through sqlite3. We did not install it separately.
 
 ## What does each dependency do?
 ### 1. FastAPI
-
 Provides REST endpoints:
 - POST /analyze
 - GET /reviews
 - GET /
+
 ### 2. Uvicorn
 Runs the FastAPI application locally.
 uv run uvicorn backend.main:app --reload
-
 
 ### 3. Google GenAI SDK
 Connects Python to Gemini:
@@ -173,9 +172,9 @@ Table: reviews
 Database: reviews.db
 Column	Data type	Description
 id	    INTEGER	    Primary key
-text	TEXT	    Original review
-label	TEXT	    Sentiment category
-score	INTEGER	    Score between 1–5
+text	  TEXT	    Original review
+label	  TEXT	    Sentiment category
+score	  INTEGER	    Score between 1–5
 
 ## Deployment design — future production architecture
 Currently we're running everything locally. If this becomes a production application, the architecture could evolve like this:
@@ -370,19 +369,18 @@ Finally, it loops over the individual results and displays each review with its 
 ### How this compares with your Java + React experience
 This is a useful way to connect the architecture to what you already know.
 Your current project	Java + React equivalent
-Streamlit	React frontend
-requests.post()	Axios / Fetch
-FastAPI	Spring Boot
-Pydantic ReviewRequest	Request DTO
+Streamlit	                React frontend
+requests.post()	          Axios / Fetch
+FastAPI	                  Spring Boot
+Pydantic ReviewRequest	  Request DTO
 "@app.post(""/analyze"")"	"@PostMapping(""/analyze"")"
-sentiment_service.py	Service layer
-database.py	Repository / DAO layer
-SQLite	Database
-st.session_state	Roughly similar to client-side state management
+sentiment_service.py	    Service layer
+database.py	              Repository / DAO layer
+SQLite	                  Database
+st.session_state	        Roughly similar to client-side state management
 
 ## Adding review history functionality
 Our backend already has the GET /reviews endpoint and SQLite retrieval logic.
-
 
 response = requests.get(
     f"{API_URL}/reviews",
