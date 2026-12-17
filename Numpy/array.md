@@ -1,15 +1,14 @@
 # **Array**
+An array in NumPy is a data structure that stores multiple values in an organized structure and allows you to perform mathematical operations on them efficiently.
 
 ## Create a 1D array
 Use np.array().
 arr = np.array([10, 20, 30, 40, 50])
 print(arr)print(type(arr))
 
-
 Output:
 [10 20 30 40 50]
 <class 'numpy.ndarray'>
-
 
 ndarray means N-dimensional array.
 
@@ -38,3 +37,174 @@ arr = np.array([
 print(arr)
 
 Think of it as multiple 2D matrices stacked together.
+
+
+
+## Python list vs NumPy array
+Python list:
+numbers = [10, 20, 30, 40, 50]
+
+NumPy array:
+import numpy as np
+numbers = np.array([10, 20, 30, 40, 50])
+
+Both store multiple values, but NumPy arrays offer efficient numerical operations.
+
+## Why are NumPy arrays useful?
+Consider this:
+import numpy as np
+arr = np.array([10, 20, 30])
+print(arr * 2)
+
+Output:
+[20 40 60]
+
+NumPy multiplies every element by 2 without requiring you to write a loop.
+
+With a normal Python list, numbers * 2 would repeat the list twice instead of multiplying each number.
+
+
+## Important properties of an array
+arr = np.array([
+    [10, 20, 30],
+    [40, 50, 60]
+])
+
+print(arr.ndim)   # 2
+print(arr.shape)  # (2, 3)
+print(arr.size)   # 6
+print(arr.dtype)  # int64 (typically)
+
+Property	Meaning
+ndim	    Number of dimensions
+shape	    Rows and columns
+size	    Total elements
+dtype	    Data type of elements
+
+## NumPy array attributes
+NumPy array attributes are properties that give us information about an array — its dimensions, shape, number of elements, data type, and more.
+
+These are important because in ML you'll frequently need to understand the structure of your data before processing it.
+
+### Create an array
+import numpy as np
+
+arr = np.array([
+    [10, 20, 30],
+    [40, 50, 60]
+])
+
+### Important NumPy array attributes
+#### A. ndim — Number of dimensions
+
+Tells you whether an array is 1D, 2D, 3D, etc.
+print(arr.ndim)
+
+Output:
+2
+
+#### B. shape — Structure of array
+Returns the number of elements along each dimension.
+print(arr.shape)
+
+Output:
+(2, 3)
+
+Meaning:
+- 2 rows
+- 3 columns
+For a 1D array with 5 elements, shape would be (5,).
+
+
+#### C.size — Total number of elements
+print(arr.size)
+
+Output:
+6
+
+Calculation: 2 × 3 = 6 elements.
+
+
+#### D. dtype — Data type of elements
+print(arr.dtype)
+
+
+Output (typically):
+int64
+
+
+It tells you what type of data the array stores.
+
+Examples:
+- int64 → integers
+- float64 → decimal numbers
+- bool → True/False
+
+
+#### nbytes — Total memory occupied by array elements
+print(arr.nbytes)
+Output:
+48
+
+Calculation:
+6 elements × 8 bytes = 48 bytes.
+
+
+Quick comparison
+Attribute	Meaning	        Output
+ndim	    Dimensions	    2
+shape	    Rows × columns	(2, 3)
+size	    Total elements	6
+dtype	    Data type	    int64
+itemsize	Bytes per element	8
+nbytes	    Total element memory	48
+
+Note: Memory outputs above assume a typical 64-bit integer array.
+
+
+## Array initialization
+Array initialization means creating a NumPy array with predefined values instead of manually entering every element.
+
+For example, sometimes you need:
+- An array filled with zeros.
+- An array filled with ones.
+- A sequence of numbers.
+- An array filled with a specific value.
+- Random numbers for ML experiments.
+
+### np.zeros() — Create an array of zeros
+import numpy as nparr = np.zeros(5)print(arr)
+
+
+Output:
+[0. 0. 0. 0. 0.]
+
+
+You can also create a 2D array:
+arr = np.zeros((2, 3))
+
+print(arr)
+
+Output:
+[[0. 0. 0.]
+ [0. 0. 0.]]
+
+
+(2, 3) means 2 rows and 3 columns.
+
+### np.ones()
+ — Create an array of ones
+arr = np.ones(5)print(arr)
+
+
+Output:
+[1. 1. 1. 1. 1.]
+
+
+2D example:
+arr = np.ones((2, 3))
+
+
+Output:
+[[1. 1. 1.]
+ [1. 1. 1.]]
