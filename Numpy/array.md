@@ -208,3 +208,170 @@ arr = np.ones((2, 3))
 Output:
 [[1. 1. 1.]
  [1. 1. 1.]]
+
+
+### np.full()
+ — Fill with a specific value
+Suppose you want an array containing 7 everywhere.
+arr = np.full(5, 7)
+
+print(arr)
+
+
+Output:
+[7 7 7 7 7]
+
+
+2D example:
+arr = np.full((2, 3), 9)
+
+
+Output:
+[[9 9 9]
+ [9 9 9]]
+
+
+### np.arange()
+— Generate a sequence of numbers
+Similar to Python's range().
+
+Syntax:
+np.arange(start, stop, step)
+
+
+Example:
+arr = np.arange(1, 10)
+
+print(arr)
+
+
+Output:
+[1 2 3 4 5 6 7 8 9]
+
+
+With step:
+arr = np.arange(2, 20, 2)
+
+print(arr)
+
+
+Output:
+[ 2  4  6  8 10 12 14 16 18]
+
+
+Remember: the stop value is excluded.
+
+
+
+### np.linspace() 
+— Generate evenly spaced numbers
+This one is slightly different from arange().
+
+Syntax:
+np.linspace(start, stop, num)
+
+
+Example:
+arr = np.linspace(1, 10, 5)print(arr)
+
+
+Output:
+[ 1.    3.25  5.5   7.75 10.  ]
+
+
+Here:
+- Start = 1
+- End = 10
+- Number of values = 5
+Unlike arange(), linspace() includes the endpoint by default.
+
+### Difference between arange and linspace:
+arange()	        linspace()
+Specify step size	Specify number of values
+Stop excluded	    Stop included by default
+Example: 1, 3, 5, 7	Example: 1, 3.25, 5.5, 7.75, 10
+
+
+### np.eye()
+— Create an identity matrix
+An identity matrix has 1s on its diagonal and 0s everywhere else.
+arr = np.eye(3)print(arr)
+
+
+Output:
+[[1. 0. 0.]
+ [0. 1. 0.]
+ [0. 0. 1.]]
+
+
+You'll encounter identity matrices when studying linear algebra.
+
+### np.empty() 
+— Create an uninitialized array
+arr = np.empty(5)
+
+print(arr)
+
+
+It allocates memory without initializing the elements to a particular value.
+
+The output may contain arbitrary values from previously used memory. Don't assume these are zeros.
+
+
+### Quick revision
+Method	        Purpose
+np.zeros()	    Fill with zeros
+np.ones()	    Fill with ones
+np.full()	    Fill with a specific value
+np.arange()	    Generate sequence using step
+np.linspace()	Generate evenly spaced values
+np.eye()	    Create identity matrix
+np.empty()	    Allocate uninitialized array
+
+
+### np.random.rand() 
+— Random decimal values (0 to 1)
+import numpy as np
+
+arr = np.random.rand(5)
+
+print(arr)
+
+Example output:
+[0.23 0.81 0.45 0.12 0.67]
+
+
+Create a 2D array:
+arr = np.random.rand(2, 3)
+print(arr)
+
+
+This creates 2 rows and 3 columns.
+
+
+### np.random.randint() 
+— Random integers
+Syntax:
+np.random.randint(low, high, size)
+
+
+Example:
+arr = np.random.randint(1, 100, size=5)
+
+print(arr)
+
+
+Example output:
+[12 45 89 23 67]
+
+
+Here:
+- 1 = minimum (inclusive)
+- 100 = maximum (exclusive)
+- size=5 = generate 5 values
+For a 2D array:
+arr = np.random.randint(1, 100, size=(2, 3))
+
+
+## Array Indexing and slicing
+
