@@ -375,3 +375,214 @@ arr = np.random.randint(1, 100, size=(2, 3))
 
 ## Array Indexing and slicing
 
+Indexing means accessing specific elements, while slicing means extracting a portion of an array.
+
+### Array indexing (1D)
+Create an array:
+import numpy as np
+
+arr = np.array([10, 20, 30, 40, 50])
+
+Access individual elements:
+print(arr[0])  # 10
+print(arr[2])  # 30
+print(arr[4])  # 50
+
+Negative indexing
+You can also access elements from the end.
+
+print(arr[-1])  # 50
+print(arr[-2])  # 40
+print(arr[-3])  # 30
+
+- -1 = last element
+- -2 = second last element
+
+### Array slicing (1D)
+Slicing extracts multiple elements from an array.
+
+Syntax:
+arr[start:stop:step]
+
+
+Parameter	Meaning
+start	Starting index (included)
+stop	Ending index (excluded)
+step	How many positions to jump
+
+arr = np.array([10, 20, 30, 40, 50])
+
+print(arr[1:4])
+
+[20 30 40]
+
+Why?
+- Starts at index 1 → 20
+- Stops before index 4 → 50 excluded
+More slicing examples
+
+print(arr[:3])    # [10 20 30]
+print(arr[2:])    # [30 40 50]
+print(arr[::2])   # [10 30 50]
+print(arr[::-1])  # [50 40 30 20 10]
+
+### Indexing in 2D arrays
+Now let's create a matrix:
+arr = np.array([
+    [10, 20, 30],
+    [40, 50, 60],
+    [70, 80, 90]
+])
+
+arr[row, column]
+
+print(arr[0, 0])  # 10
+print(arr[0, 2])  # 30
+print(arr[1, 1])  # 50
+print(arr[2, 2])  # 90
+
+Remember: arr[row, column].
+
+You can also use:
+
+print(arr[1][1])  # 50
+
+But arr[1, 1] is the preferred NumPy style.
+
+### Slicing in 2D arrays
+This is where it gets interesting.
+
+Syntax:
+arr[row_start:row_stop, col_start:col_stop]
+
+Example 1: Get the first two rows.
+print(arr[:2, :])
+
+
+Output:
+[[10 20 30]
+ [40 50 60]]
+
+Example 2: Get the first two columns.
+print(arr[:, :2])
+
+
+Output:
+[[10 20]
+ [40 50]
+ [70 80]]
+
+Example 3: Get the first two rows and last two columns.
+print(arr[:2, 1:])
+
+
+Output:
+[[20 30]
+ [50 60]]
+
+Important: A colon : means select everything along that dimension.
+
+### Modifying array elements
+You can change values using indexing.
+arr = np.array([10, 20, 30, 40, 50])
+
+arr[0] = 100
+
+print(arr)
+
+Output:
+[100 20 30 40 50]
+
+### Important NumPy concept:
+Slicing creates a view
+This is worth understanding.
+
+In NumPy, basic slicing generally returns a view of the original array, not an independent copy.
+arr = np.array([10, 20, 30, 40, 50])
+
+new_arr = arr[1:4]
+
+new_arr[0] = 999
+
+print(arr)
+Output:
+[10 999 30 40 50]
+
+
+Why did the original array change?
+
+Because new_arr is a view sharing the original array's data.
+
+#### If you want an independent copy:
+new_arr = arr[1:4].copy()
+
+
+Now modifying new_arr won't change arr.
+
+### Quick revision
+Operation	            Code
+First element	        arr[0]
+Last element	        arr[-1]
+First 3 elements	    arr[:3]
+From index 2 onward	    arr[2:]
+Every second element    arr[::2]
+Reverse array	        arr[::-1]
+2D element	            arr[1, 2]
+First two rows	        arr[:2, :]
+First two columns	    arr[:, :2]
+
+
+### Slicing with steps:
+arr[start : stop : step]
+
+arr = np.array([10, 20, 30, 40, 50, 60])
+
+print(arr[0:3:2])
+
+[10 30]
+
+Why?
+- Index 0 → 10
+- Index 1 → skipped
+- Index 2 → 30
+- Index 3 → excluded
+Remember: arr[0:3:2] means start at 0, go until (but not including) 3, and take every 2nd element.
+
+Same concept works in 2D and 3D arrays, but each axis has its own slice.
+
+In a 2D array, arr[0:3:2] works on the rows (axis 0) because you haven't specified a column slice.
+
+arr = np.array([
+    [10, 20, 30],
+    [40, 50, 60],
+    [70, 80, 90],
+    [100, 110, 120]
+])
+
+print(arr[0:3:2])
+
+[[10 20 30]
+ [70 80 90]]
+
+ Why?
+- 0 → Start from row index 0.
+- 3 → Stop before row index 3.
+- 2 → Take every 2nd row.
+
+What about columns?
+Use a comma to specify both dimensions:
+
+arr[0:3:2, 0:3:2]
+
+Output:
+[[10 30]
+ [70 90]]
+
+
+Here:
+- 0:3:2 before comma → Select rows.
+- 0:3:2 after comma → Select columns.
+
+Golden rule for 2D arrays:
+arr[row_slicing, column_slicing]
+
