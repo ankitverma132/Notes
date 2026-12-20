@@ -927,3 +927,145 @@ Output:
 
  array([[3, 4],
         [7, 8]])]
+
+
+## Mathematical Operations on Array 
+You can perform mathematical operations on entire arrays without writing loops.
+
+### Basic arithmetic operations
+Let's start with two arrays.
+import numpy as np
+
+arr1 = np.array([10, 20, 30, 40])
+arr2 = np.array([2, 4, 5, 8])
+
+Addition
+arr1 + arr2
+
+
+Output:
+[12 24 35 48]
+
+
+Subtraction
+arr1 - arr2
+
+
+Output:
+[ 8 16 25 32]
+
+
+Multiplication
+arr1 * arr2
+
+
+Output:
+[ 20  80 150 320]
+
+
+Division
+arr1 / arr2
+
+
+Output:
+[5. 5. 6. 5.]
+
+
+Notice that operations happen element by element.
+
+### Operations with a scalar
+You can also perform operations between an array and a single number.
+
+arr = np.array([10, 20, 30, 40])
+
+print(arr + 5)
+print(arr - 5)
+print(arr * 2)
+print(arr / 10)
+
+[15 25 35 45]
+[ 5 15 25 35]
+[20 40 60 80]
+[1. 2. 3. 4.]
+
+NumPy automatically applies the operation to every element.
+
+This is called vectorization.
+
+### Mathematical functions
+NumPy provides many built-in mathematical functions.
+arr = np.array([1, 4, 9, 16, 25])
+
+np.sqrt(arr)       # Square root
+np.square(arr)     # Square
+np.exp(arr)        # Exponential
+np.log(arr)        # Natural logarithm
+np.abs(arr)        # Absolute value
+
+arr = np.array([1, 4, 9, 16])
+
+print(np.sqrt(arr))
+
+[1. 2. 3. 4.]
+
+### Aggregate mathematical operations
+These operations calculate a single value from an array.
+
+arr = np.array([10, 20, 30, 40, 50])
+
+print(np.sum(arr))    # 150
+print(np.mean(arr))   # 30.0
+print(np.min(arr))    # 10
+print(np.max(arr))    # 50
+print(np.median(arr)) # 30.0
+print(np.std(arr))    # Standard deviation
+print(np.var(arr))    # Variance
+
+These functions will become especially useful when we study statistics and machine learning.
+
+### Mathematical operations on 2D arrays
+Let's take a 2D array.
+
+arr = np.array([
+    [10, 20, 30],
+    [40, 50, 60]
+])
+
+You can perform the same operations:
+print(np.sum(arr))
+print(np.mean(arr))
+print(np.max(arr))
+
+Output:
+210
+35.0
+60
+
+Understanding axis in mathematical operations
+This is very important.
+
+axis=0 → Operations column-wise
+
+np.sum(arr, axis=0)
+
+[50 70 90]
+
+axis=1 → Operations row-wise
+
+axis=1 → Operations row-wise
+[ 60 150]
+
+### Comparison operations
+NumPy also allows you to compare arrays.
+
+arr = np.array([10, 20, 30, 40])
+
+print(arr > 20)
+
+[False False True True]
+
+Other examples:
+arr == 20
+arr != 20
+arr < 30
+arr >= 30
