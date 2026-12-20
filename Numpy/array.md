@@ -1069,3 +1069,56 @@ arr == 20
 arr != 20
 arr < 30
 arr >= 30
+
+### np.dot()
+np.dot() is used for dot product and matrix multiplication, depending on the dimensions of the arrays.
+
+#### Dot product of 1D arrays
+
+import numpy as np
+
+arr1 = np.array([1, 2, 3])
+arr2 = np.array([4, 5, 6])
+
+result = np.dot(arr1, arr2)
+
+print(result)
+
+32
+
+
+#### Dot product of 2D arrays (Matrix multiplication)
+
+arr1 = np.array([
+    [1, 2],
+    [3, 4]
+])
+
+arr2 = np.array([
+    [5, 6],
+    [7, 8]
+])
+
+result = np.dot(arr1, arr2)
+
+print(result)
+
+[[19 22]
+ [43 50]]
+
+![alt text](image-1.png)
+
+#### Why is this important in AI/ML?
+Imagine a model predicting a house price using three features:
+- Area
+- Number of bedrooms
+- Age of property
+Each feature has a corresponding weight.
+
+Prediction = X . W
+
+The model multiplies input features by their weights and combines the results using a dot product.
+
+This is one of the fundamental calculations behind neural networks.
+
+
