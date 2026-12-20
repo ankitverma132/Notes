@@ -586,3 +586,344 @@ Here:
 Golden rule for 2D arrays:
 arr[row_slicing, column_slicing]
 
+## Array Reshaping And Flattering
+AI/ML, data often needs to be converted into a particular shape before passing it to a model.
+
+### Array Reshaping and Flattening.
+
+These are important because, in AI/ML, data often needs to be converted into a particular shape before passing it to a model.
+1. Array Reshaping
+Reshaping means changing the dimensions of an array without changing its actual elements.
+
+For example, converting a 1D array into a 2D array.
+import numpy as np
+
+arr = np.array([1, 2, 3, 4, 5, 6])
+
+new_arr = arr.reshape(2, 3)
+
+print(new_arr)
+
+Output:
+[[1 2 3] [4 5 6]]
+
+
+### Different reshape examples
+arr = np.arange(1, 13)
+
+1D to 2D
+arr.reshape(3, 4)
+
+1D to 3D
+arr.reshape(2, 2, 3)
+
+2D to another 2D shape
+arr.reshape(4, 3)
+
+Remember: the total number of elements must remain the same.
+
+For example:
+- 12 elements → (3, 4) valid.
+- 12 elements → (2, 2, 3) valid.
+- 12 elements → (3, 5) invalid.
+
+### Using -1 in reshape
+This is a very useful NumPy feature.
+
+NumPy automatically calculates the dimension represented by -1.
+arr = np.arange(1, 13)
+
+arr.reshape(3, -1)
+
+
+Output:
+[[ 1  2  3  4]
+ [ 5  6  7  8]
+ [ 9 10 11 12]]
+
+
+Why 4 columns?
+
+Because there are 12 elements and you specified 3 rows.
+
+12 / 3 = 4
+
+You can also write:
+arr.reshape(-1, 3)
+
+
+Output: 4 rows and 3 columns.
+
+
+### Array Flattening
+Flattening is the opposite of reshaping into multiple dimensions.
+
+It converts a multidimensional array into a 1D array.
+
+arr = np.array([
+    [1, 2, 3],
+    [4, 5, 6]
+])
+
+flat_arr = arr.flatten()
+
+print(flat_arr)
+
+
+Output:
+[1 2 3 4 5 6]
+
+### flatten() vs ravel()
+Both convert an array into 1D, but there's an important difference.
+
+#### flatten()
+
+Returns an independent copy.
+arr = np.array([[1, 2], [3, 4]])
+
+flat = arr.flatten()
+
+flat[0] = 100
+
+print(arr)
+
+[[1 2]
+ [3 4]]
+
+Original array remains unchanged.
+
+#### ravel()
+
+Returns a view whenever possible.
+
+arr = np.array([[1, 2], [3, 4]])
+
+flat = arr.ravel()
+
+flat[0] = 100
+
+print(arr)
+
+[[100   2]
+ [  3   4]]
+
+Original array changes because both can share memory.
+
+Method	    Result	                Original affected?
+reshape()	Changes shape	        Usually shares memory
+flatten()	1D copy	                No
+ravel()	    1D view if possible	    Yes, if sharing memory
+
+
+## Array Stacking & Splitting
+These are two important operations:
+- Stacking: Combining multiple arrays into one.
+- Splitting: Dividing one array into multiple arrays.
+
+### Array Stacking
+Suppose we have two arrays:
+import numpy as np
+
+arr1 = np.array([1, 2, 3])
+arr2 = np.array([4, 5, 6])
+
+We want to combine them.
+
+### np.concatenate()
+Combines arrays along an existing axis.
+result = np.concatenate((arr1, arr2))
+
+print(result)
+
+[1 2 3 4 5 6]
+
+We can concatenate 2D arrays. In fact, np.concatenate() is commonly used for this.
+
+The important thing is understanding the axis parameter.
+Example: Two 2D arrays
+import numpy as np
+
+arr1 = np.array([
+    [1, 2],
+    [3, 4]
+])
+
+arr2 = np.array([
+    [5, 6],
+    [7, 8]
+])
+1. Concatenate with axis=0 (row-wise)
+result = np.concatenate((arr1, arr2), axis=0)
+print(result)
+
+Output:
+[[1 2]
+ [3 4]
+ [5 6]
+ [7 8]]
+
+
+4 rows × 2 columns
+Both arrays are joined vertically.
+
+2. Concatenate with axis=1 (column-wise)
+result = np.concatenate((arr1, arr2), axis=1)
+print(result)
+
+Output:
+[[1 2 5 6]
+ [3 4 7 8]]
+
+
+2 rows × 4 columns
+Both arrays are joined horizontally.
+
+3. What if we don't specify axis?
+np.concatenate((arr1, arr2))
+
+
+By default, axis=0 for multidimensional arrays.
+
+### np.vstack()
+Vertical stacking — places one array below another.
+result = np.vstack((arr1, arr2))
+
+print(result)
+
+
+Output:
+[[1 2 3]
+ [4 5 6]]
+
+
+### np.hstack()
+Horizontal stacking — places arrays side by side.
+result = np.hstack((arr1, arr2))
+
+print(result)
+
+
+Output:
+[1 2 3 4 5 6]
+
+
+For 1D arrays, hstack() gives a 1D result. Let's understand it better with 2D arrays:
+arr1 = np.array([[1, 2], [3, 4]])
+arr2 = np.array([[5, 6], [7, 8]])
+
+result = np.hstack((arr1, arr2))
+
+print(result)
+
+Output:
+[[1 2 5 6] [3 4 7 8]]
+
+
+
+Remember this
+Function	        Meaning
+concatenate(axis=0)	Add rows
+concatenate(axis=1)	Add columns
+vstack()	        Vertical stacking
+hstack()	        Horizontal stacking
+
+
+### np.stack()
+Creates a new axis while combining arrays.
+arr1 = np.array([1, 2, 3])
+arr2 = np.array([4, 5, 6])
+
+result = np.stack((arr1, arr2), axis=0)
+print(result)
+
+Output:
+[[1 2 3]
+ [4 5 6]]
+
+Now try axis=1:
+result = np.stack((arr1, arr2), axis=1)
+print(result)
+
+Output:
+[[1 4]
+ [2 5]
+ [3 6]]
+
+
+Important difference:
+- concatenate() joins along an existing axis.
+- stack() creates a new axis.
+
+
+### Array Splitting
+Now let's do the opposite.
+
+Suppose we have:
+arr = np.array([10, 20, 30, 40, 50, 60])
+
+
+### A. np.split()
+Divides an array into equal-sized sections (when possible).
+result = np.split(arr, 3)
+
+print(result)
+
+[array([10, 20]),
+ array([30, 40]),
+ array([50, 60])]
+
+ Here, 3 means divide into 3 equal parts.
+
+Note: If the array cannot be divided equally, np.split() raises a ValueError.
+
+
+### np.array_split()
+Unlike split(), it allows unequal-sized sections.
+arr = np.array([10, 20, 30, 40, 50])
+
+result = np.array_split(arr, 3)
+
+print(result)
+
+Output:
+[array([10, 20]),
+ array([30, 40]),
+ array([50])]
+
+### np.vsplit()
+Splits a 2D array vertically (by rows).
+arr = np.array([
+    [1, 2],
+    [3, 4],
+    [5, 6],
+    [7, 8]
+])
+
+result = np.vsplit(arr, 2)
+
+print(result)
+
+Output:
+[array([[1, 2],
+        [3, 4]]),
+
+ array([[5, 6],
+        [7, 8]])]
+
+### np.hsplit()
+Splits a 2D array horizontally (by columns).
+arr = np.array([
+    [1, 2, 3, 4],
+    [5, 6, 7, 8]
+])
+
+result = np.hsplit(arr, 2)
+
+print(result)
+
+Output:
+[array([[1, 2],
+        [5, 6]]),
+
+ array([[3, 4],
+        [7, 8]])]
