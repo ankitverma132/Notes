@@ -1122,3 +1122,333 @@ The model multiplies input features by their weights and combines the results us
 This is one of the fundamental calculations behind neural networks.
 
 
+
+
+### What is Transpose?
+Transpose means converting rows into columns and columns into rows.
+
+For example, consider this 2D array:
+
+arr = np.array([
+    [1, 2, 3],
+    [4, 5, 6]
+])
+
+arr.T
+
+[[1 4]
+ [2 5]
+ [3 6]]
+
+ ### Three ways to transpose
+
+ arr.T
+ np.transpose(arr)
+ arr.transpose()
+
+ #### Transpose on a 3D array
+Transpose is also possible on 3D arrays.
+arr = np.array([
+    [[1, 2], [3, 4]],
+    [[5, 6], [7, 8]]
+])
+
+print(arr.shape)
+(2, 2, 2)
+
+result = arr.transpose(1, 0, 2)
+
+print(result.shape)
+(2, 2, 2)
+
+### Transpose vs Reshape
+- Transpose changes the orientation of rows and columns.
+- Reshape changes the arrangement of elements according to the requested dimensions.
+
+
+
+## Statistical Functions
+### Understanding the dataset
+We'll use one array throughout this lesson.
+import numpy as np
+
+arr = np.array([10, 20, 30, 40, 50])
+
+Imagine these are marks obtained by five students.
+
+### Mean (Average)
+Mean calculates the average of all values.
+
+
+np.mean(arr)
+
+30.0
+
+### Median
+Median is the middle value when data is arranged in ascending order.
+
+np.median(arr)
+
+30.0
+
+What if we have an even number of values?
+
+arr = np.array([10, 20, 30, 40])
+
+np.median(arr)
+
+25.0
+
+### Standard Deviation (std)
+Standard deviation measures how spread out values are from the mean.
+
+arr = np.array([10, 20, 30, 40, 50])
+
+np.std(arr)
+
+14.1421...
+
+Understanding it practically:
+
+Consider two datasets:
+
+arr1 = np.array([28, 29, 30, 31, 32])
+arr2 = np.array([10, 20, 30, 40, 50])
+
+print(np.std(arr1))
+print(np.std(arr2))
+
+- arr1 has a low standard deviation because values are close to the mean.
+- arr2 has a higher standard deviation because values are more spread out.
+
+### Variance (var)
+Variance measures the average squared deviation from the mean.
+np.var(arr)
+
+200.0
+Remember:
+- Variance = squared spread.
+- Standard deviation = spread in the original unit.
+Note: NumPy uses population variance and standard deviation by default (ddof=0). For sample statistics, use ddof=1.
+
+Variance is calculated by taking the average of the squared differences from the mean.
+
+### Minimum and Maximum
+
+arr = np.array([10, 20, 30, 40, 50])
+
+print(np.min(arr))  # 10
+print(np.max(arr))  # 50
+
+print(np.argmin(arr))  # 0
+print(np.argmax(arr))  # 4
+
+### Percentile
+Percentile tells us the value below which a given percentage of observations falls.
+arr = np.array([10, 20, 30, 40, 50])
+
+print(np.percentile(arr, 50))
+print(np.percentile(arr, 75))
+print(np.percentile(arr, 25))
+
+Output:
+30.0
+40.0
+20.0
+
+
+- 25th percentile = Q1
+- 50th percentile = Median (Q2)
+- 75th percentile = Q3
+Percentiles are useful for understanding data distribution and detecting potential outliers.
+
+Percentile tells you the value below which a certain percentage of data falls.
+
+For example, suppose 10 students scored:
+
+marks = np.array([10, 20, 30, 40, 50, 60, 70, 80, 90, 100])
+
+Now imagine I ask:
+
+What is the 50th percentile?
+
+It means: What is the mark below which approximately 50% of the observations fall?
+
+The answer is 55.
+
+Why?
+
+The 50th percentile is the median. Here, the middle two values are 50 and 60.
+
+#### Understand different percentiles
+Using the same dataset:
+Percentile	Meaning	                                    Value
+25th	    25% of data falls at or below this value	32.5
+50th	    50% of data falls at or below this value	55
+75th	    75% of data falls at or below this value	77.5
+100th	    Maximum value	                            100
+
+### Statistical functions on 2D arrays
+This is where the axis concept becomes important.
+arr = np.array([
+    [10, 20, 30],
+    [40, 50, 60],
+    [70, 80, 90]
+])
+
+Without axis:
+np.mean(arr)
+
+
+Output: 50.0
+
+Calculates the mean of all nine elements.
+
+axis=0: Column-wise mean 
+np.mean(arr, axis=0)
+
+[40. 50. 60.]
+
+axis=1: Row-wise mean
+np.mean(arr, axis=1)
+
+
+Output:
+[20. 50. 80.]
+
+
+The same axis logic works with sum(), std(), min(), max() and other statistical functions.
+
+### Quick reference
+Function	Purpose
+np.mean()	Average
+np.median()	Middle value
+np.std()	Standard deviation
+np.var()	Variance
+np.min()	Minimum
+np.max()	Maximum
+np.percentile()	Percentile
+np.quantile()	Quantile
+np.argmin()	Index of minimum
+np.argmax()	Index of maximum
+np.sum()	Sum 
+
+
+### np.array_equal()
+np.array_equal() is used to check whether two NumPy arrays are exactly equal.
+
+It returns a Boolean value: True or False.
+
+import numpy as np
+
+arr1 = np.array([10, 20, 30])
+arr2 = np.array([10, 20, 30])
+
+print(np.array_equal(arr1, arr2))
+
+True
+
+
+arr1 = np.array([10, 20, 30])
+arr2 = np.array([10, 20, 40])
+
+print(np.array_equal(arr1, arr2))
+
+False
+
+### Difference between == and np.array_equal()
+Operation	                Result
+arr1 == arr2	            Element-wise Boolean array
+np.array_equal(arr1, arr2)	Single Boolean (True or False)
+
+
+
+## Broadcasting 
+It allows NumPy to perform operations on arrays of different shapes without manually resizing them.
+
+Let's understand it step by step.
+### Suppose you have an array and want to add 10 to every element.
+
+import numpy as np
+
+arr = np.array([10, 20, 30])
+
+print(arr + 10)
+
+[20 30 40]
+
+Here, NumPy automatically broadcasts the scalar 10 across all elements.
+
+Conceptually, it behaves like:
+
+[10, 20, 30]
+[10, 10, 10]
+--------------
+[20, 30, 40]
+
+You don't need to manually create the second array.
+
+
+### Broadcasting between two arrays
+arr1 = np.array([10, 20, 30])
+arr2 = np.array([1])
+
+print(arr1 + arr2)
+
+[11 21 31]
+
+### Broadcasting with 2D arrays
+This is where it gets interesting.
+arr1 = np.array([
+    [10, 20, 30],
+    [40, 50, 60]
+])
+
+arr2 = np.array([1, 2, 3])
+
+print(arr1 + arr2)
+
+[[11 22 33]
+ [41 52 63]]
+
+ Why?
+
+NumPy applies [1, 2, 3] to every row.
+
+[[10, 20, 30]     [[1, 2, 3]
+ [40, 50, 60]]  +  [1, 2, 3]]
+
+### Broadcasting rules (important)
+NumPy compares array shapes from right to left.
+
+Two dimensions are compatible when:
+1. They are equal.
+2. One of them is 1.
+3. One dimension is missing (treated as 1).
+
+
+Array 1 shape	Array 2 shape	Compatible?
+(2, 3)	        (3,)	        Yes
+(2, 3)	        (2, 1)	        Yes
+(2, 3)	        (2,)	        No
+(3, 1)	        (1, 4)	        Yes
+For example, (3, 1) and (1, 4) broadcast to (3, 4).
+
+![alt text](image-2.png)
+
+
+### Why is broadcasting useful in AI/ML?
+Imagine you have 100 students' marks and want to add 5 bonus marks to everyone. 
+
+marks = np.array([60, 70, 80, 90, 75])
+
+final_marks = marks + 5
+
+[65 75 85 95 80]
+
+Similarly, in machine learning, broadcasting is used for:
+- Adding bias to neural network outputs.
+- Normalizing datasets.
+- Scaling numerical values.
+- Performing calculations across batches of data.
+
