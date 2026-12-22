@@ -1636,3 +1636,120 @@ posinf=100	Replace positive infinity with 100
 neginf=-100	Replace negative infinity with -100
 
 If you don't specify infinity replacements, NumPy uses the largest and smallest finite values representable by the array's data type.
+
+## Save & Load Arrays
+
+This is useful because you don't want to recreate arrays every time you run your Python program. You can save them to files and load them whenever needed.
+
+NumPy provides three important functions:
+1. np.save() – Save an array.
+2. np.load() – Load a saved array.
+3. np.savez() – Save multiple arrays in one file.
+
+### Save an array — np.save()
+import numpy as np
+
+arr = np.array([10, 20, 30, 40, 50])
+
+np.save("my_array.npy", arr)
+
+This creates a file called my_array.npy in your current working directory.
+
+File created: my_array.npy
+
+.npy is NumPy's binary file format. It stores the array's data, shape and data type.
+
+
+### Load an array — np.load()
+Now suppose you restart your Jupyter Notebook or Python program.
+
+You can retrieve the saved array:
+loaded_arr = np.load("my_array.npy")
+
+print(loaded_arr)
+
+
+Output:
+[10 20 30 40 50]
+
+
+You don't need to recreate the original array.
+
+### Save a 2D array
+The same functions work with multidimensional arrays.
+arr = np.array([
+    [10, 20, 30],
+    [40, 50, 60]
+])
+
+np.save("matrix.npy", arr)
+
+loaded_arr = np.load("matrix.npy")
+
+print(loaded_arr)
+print(loaded_arr.shape)
+
+Output:
+
+[[10 20 30]
+ [40 50 60]]
+
+(2, 3)
+
+### Save multiple arrays — np.savez()
+What if you want to save multiple arrays in one file?
+
+Use np.savez().
+arr1 = np.array([10, 20, 30])
+arr2 = np.array([40, 50, 60])
+
+np.savez("my_data.npz", first=arr1, second=arr2)
+
+Load them:
+data = np.load("my_data.npz")
+
+print(data["first"])
+print(data["second"])
+
+[10 20 30]
+[40 50 60]
+
+data = np.load("my_data.npz")
+
+print(data["first"])
+print(data["second"])
+
+[10 20 30]
+[40 50 60]
+
+### Save as CSV — np.savetxt() and np.loadtxt()
+Sometimes you want to share array data with Excel or other applications.
+
+For that, CSV is useful.
+
+Save:
+
+arr = np.array([
+    [10, 20, 30],
+    [40, 50, 60]
+])
+
+np.savetxt("data.csv", arr, delimiter=",", fmt="%d")
+
+Load:
+
+loaded_arr = np.loadtxt("data.csv", delimiter=",")
+
+print(loaded_arr)
+
+[[10. 20. 30.]
+ [40. 50. 60.]]
+
+ ## Quick comparison
+Function	            Purpose	File format
+np.save()	            Save one array	.npy
+np.load()	            Load .npy or .npz	.npy / .npz
+np.savez()	            Save multiple arrays	.npz
+np.savez_compressed()	Save multiple arrays with compression	.npz
+np.savetxt()	        Save array as text/CSV	.csv / .txt
+np.loadtxt()	        Load text/CSV data	.csv / .txt
