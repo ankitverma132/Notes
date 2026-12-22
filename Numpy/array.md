@@ -1452,3 +1452,187 @@ Similarly, in machine learning, broadcasting is used for:
 - Scaling numerical values.
 - Performing calculations across batches of data.
 
+## Handling Nan in Numpy
+### What is NaN?
+NaN stands for Not a Number.
+
+It represents a missing or undefined numerical value.
+
+import numpy as np
+
+arr = np.array([10, 20, np.nan, 40, 50])
+
+print(arr)
+
+[10. 20. nan 40. 50.]
+
+Notice that NumPy converts the integers to floats because NaN is a floating-point value.
+
+### Detect NaN values — np.isnan()
+Use this to identify which elements are NaN.
+
+arr = np.array([10, 20, np.nan, 40, np.nan])
+
+print(np.isnan(arr))
+
+[False False  True False  True]
+
+
+Count missing values:
+print(np.isnan(arr).sum())
+
+2
+
+### Remove NaN values — np.nan* and Boolean indexing
+You can filter out missing values using Boolean indexing.
+
+arr = np.array([10, 20, np.nan, 40, np.nan])
+
+clean_arr = arr[~np.isnan(arr)]
+
+print(clean_arr)
+
+### Remove NaN values — np.nan* and Boolean indexing
+You can filter out missing values using Boolean indexing.
+
+arr = np.array([10, 20, np.nan, 40, np.nan])
+
+clean_arr = arr[~np.isnan(arr)]
+
+print(clean_arr)
+
+[10. 20. 40.]
+
+Here:
+- np.isnan(arr) identifies NaN values.
+- ~ reverses the Boolean result.
+- arr[...] selects only the non-NaN elements.
+
+### Calculate statistics while ignoring NaN
+This is particularly useful in data analysis.
+
+Consider:
+arr = np.array([10, 20, np.nan, 40, 50])
+
+
+Normal mean:
+print(np.mean(arr))
+
+
+Output:
+nan
+
+
+Why? Normal NumPy statistical operations generally propagate NaN.
+
+Instead, use:
+print(np.nanmean(arr))  # 30.0
+print(np.nanmedian(arr)) # 30.0
+print(np.nanmax(arr))    # 50.0
+print(np.nanmin(arr))    # 10.0
+print(np.nansum(arr))    # 120.0
+print(np.nanstd(arr))    # 15.81...
+
+The nan prefix means the function ignores NaN values.
+
+
+### Replace NaN with another value
+Suppose you want to replace missing values with zero.
+arr = np.array([10, 20, np.nan, 40, np.nan])
+
+arr[np.isnan(arr)] = 0
+
+print(arr)
+
+[10. 20.  0. 40.  0.]
+
+You can also replace NaN with the mean:
+arr = np.array([10, 20, np.nan, 40, 50])
+
+mean_value = np.nanmean(arr)
+
+arr[np.isnan(arr)] = mean_value
+
+print(arr)
+
+[10. 20. 30. 40. 50.]
+
+
+### Important: NaN is not equal to itself
+
+x = np.nan
+
+print(x == x)              # False
+print(np.isnan(x))         # True
+print(np.array_equal(
+    [np.nan], [np.nan]
+))                         # False
+print(np.array_equal(
+    [np.nan], [np.nan],
+    equal_nan=True
+))                         # True
+
+Always use np.isnan() to check for NaN rather than == np.nan.
+
+###  Quick revision
+Function	        Purpose
+np.isnan(arr)	    Identify NaN
+np.nanmean(arr)	    Mean ignoring NaN
+np.nanmedian(arr)	Median ignoring NaN
+np.nanmax(arr)	    Maximum ignoring NaN
+np.nanmin(arr)	    Minimum ignoring NaN
+np.nansum(arr)	    Sum ignoring NaN
+np.nanstd(arr)	    Standard deviation ignoring NaN
+
+
+### np.nan_to_num() is used to replace NaN and infinite values with finite numbers in a NumPy array.
+
+It's especially useful when cleaning numerical datasets.
+#### Basic example — Replace NaN with zero
+
+import numpy as np
+
+arr = np.array([10, 20, np.nan, 40, 50])
+
+result = np.nan_to_num(arr)
+
+print(result)
+
+[10. 20.  0. 40. 50.]
+
+
+#### Replace NaN with a custom value
+Use the nan parameter.
+arr = np.array([10, 20, np.nan, 40, 50])result = np.nan_to_num(arr, nan=999)print(result)
+
+
+Output:
+[ 10.  20. 999.  40.  50.]
+
+
+Here, NaN is replaced with 999.
+
+
+#### Handle positive and negative infinity
+nan_to_num() can also handle infinity.
+arr = np.array([10, np.nan, np.inf, -np.inf])
+
+result = np.nan_to_num(
+    arr,
+    nan=0,
+    posinf=100,
+    neginf=-100
+)
+
+print(result)
+
+Output:
+[  10.    0.  100. -100.]
+
+
+Parameter	Meaning
+nan=0	    Replace NaN with 0
+posinf=100	Replace positive infinity with 100
+neginf=-100	Replace negative infinity with -100
+
+If you don't specify infinity replacements, NumPy uses the largest and smallest finite values representable by the array's data type.
