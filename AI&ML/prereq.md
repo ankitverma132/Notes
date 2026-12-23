@@ -50,3 +50,8 @@ I would simplify the earlier roadmap. You don't need to become a Data Scientist 
    - Docker and Azure deployment.
    - Monitoring and scalability.
    Target: 3–4 weeks
+
+
+   ![alt text](image-12.png)
+
+   
