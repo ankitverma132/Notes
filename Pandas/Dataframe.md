@@ -156,3 +156,15 @@ df.columns.tolist()	    Get names as a list
 df.rename(columns={})	Rename selected columns
 df.rename(index={})	    Rename selected row indexes
 df.columns = []	        Replace all column names
+
+
+## df.describe() 
+	    Age	        Salary
+count	4.000000	4.000000
+mean	26.000000	46250.000000
+std	    1.825742	11086.778913
+min	    24.000000	35000.000000
+25%	    24.750000	38750.000000
+50%	    26.000000	45000.000000
+75%	    27.250000	52500.000000
+max	    28.000000	60000.000000
