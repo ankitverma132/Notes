@@ -151,3 +151,37 @@ Selects rows 1, 2, 3 and two specified columns.
 df.iloc[1:4, 0:3]
 
 Selects rows at positions 1, 2, 3 and columns at positions 0, 1, 2.
+
+
+## Quick reference
+Requirement	        Code
+Single column	    "df[""Name""]"
+Multiple columns	"df[[""Name"", ""Salary""]]"
+Single row	        df.loc[0]
+Multiple rows	    df.loc[[0, 2]]
+Row range	        df.loc[0:2]
+First 3 rows	    df.iloc[0:3]
+First 2 columns	    df.iloc[:, 0:2]
+
+All rows, selected columns	"df.loc[:, [""Name"", ""Salary""]]"
+
+
+## df.loc[df["Name"] == "xyz"]
+Understand what's happening
+- df["Name"] → selects the Name column.
+- == "xyz" → checks which rows have the value xyz.
+- df.loc[...] → selects rows where the condition is True.
+
+import pandas as pd
+
+df = pd.DataFrame({
+    "Name": ["Rahul", "Amit", "xyz", "Neha"],
+    "Age": [25, 28, 24, 27]
+})
+
+df.loc[df["Name"] == "xyz"]
+
+Output:
+	Name	Age
+2	xyz	    24
+
