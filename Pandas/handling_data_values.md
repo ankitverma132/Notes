@@ -167,3 +167,39 @@ Ankit	2022-05-10	10-05-2022
 Rahul	2023-08-15	15-08-2023
 Amit	2021-01-20	20-01-2021
 Priya	2024-03-12	12-03-2024
+
+## Timedelta
+Timedelta in Pandas is used to represent the difference between two dates or times, or to add/subtract a duration from a date.
+
+For example:
+- Add 10 days to a date.
+- Subtract 5 days from a date.
+- Calculate the number of days between two dates.
+- Find how long an employee has worked.
+
+### Add days to a date
+df["Joining_Date"] = pd.to_datetime(df["Joining_Date"])
+df["After_30_Days"] = df["Joining_Date"] + pd.Timedelta(days=30)
+
+Example:
+Joining_Date	After_30_Days
+2022-05-10	    2022-06-09
+2023-08-15	    2023-09-14
+
+### Subtract days from a date
+df["Before_10_Days"] = df["Joining_Date"] - pd.Timedelta(days=10)
+
+### Difference between two dates
+Suppose you have an employee joining date and leaving date.
+df["Joining_Date"] = pd.to_datetime(df["Joining_Date"])
+df["Leaving_Date"] = pd.to_datetime(df["Leaving_Date"])
+
+df["Duration"] = df["Leaving_Date"] - df["Joining_Date"]
+
+
+Output will be something like:
+120 days
+450 days
+
+
+The resulting column has a timedelta64[ns] dtype.
